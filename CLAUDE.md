@@ -7,6 +7,8 @@ new items. Plain Java, no AndroidX or other libraries, UI built in code. See REA
 
 - **Commits:** author and committer are `SirSpacePickle <SirSpacePickle@users.noreply.github.com>`. Never use a real
   name or personal email, in commits or in files. Check `git config user.email` before committing.
+- **Before every push** run `bash .github/check-privacy.sh`. CI runs it too, but by then the push is already public. It
+  finds email addresses and key files, not other private details: read the diff for those, this file included.
 - **Never commit** `keystore/`, passwords, `local.properties`, Plex tokens, server names or addresses, or log output
   and screenshots from a real server. Examples in docs use made-up values (`192.168.1.20`).
 - **Version:** every APK that gets installed needs a higher `versionCode` and `appVersion` in `app/build.gradle.kts`.

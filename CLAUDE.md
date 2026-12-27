@@ -16,9 +16,10 @@ new items. Plain Java, no AndroidX or other libraries, UI built in code. See REA
   `.github/workflows/build.yml`. A `-debugkey` APK can't update the installed app.
 - **Changelog:** add every change a user would notice to `CHANGELOG.md` under "Unreleased", in plain English.
 - **Releasing:** raise the version, rename "Unreleased" in `CHANGELOG.md` to `<version> - <date>` with a new empty
-  "Unreleased" above it (the release fails without that section), push to `main`, wait for the build to pass, then push
-  a tag that matches the version: `git tag v3.3.0 && git push origin v3.3.0`. CI builds it and publishes the release
-  with the APK. This is public, so tag only when asked to release. The release text is in `.github/workflows/build.yml`.
+  "Unreleased" above it (the release fails without that section), push to `main`, and wait for the build to pass. Then
+  run the **Build APK** workflow on `main` with `release` on (`gh workflow run build.yml -f release=true`, or the button
+  under Actions). It builds, creates the tag and publishes. Pushing a matching tag (`v3.3.0`) also works. Releases are
+  public: do this only when asked to release that version. The release text is in `.github/workflows/build.yml`.
 - **Package name** stays `com.sirspacepickle.plexrefresh`: changing it makes a different app and loses the user's
   sign-in and settings. No "github" in it.
 

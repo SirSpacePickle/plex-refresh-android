@@ -16,8 +16,7 @@ concurrency:
 
 env:
   # SHA-256 of the app's signing certificate (public). An APK signed with another key can't update the installed app.
-  # Empty until the release key exists: then every APK is marked -debugkey and no release is published.
-  SIGNING_CERT: ''
+  SIGNING_CERT: 8db654efeddf6692e48cc001a01bb2db31bf61b0c767e22aa19ad900f5e2ec1a
 
 jobs:
   build:
